@@ -1,0 +1,55 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Посетитель" as Visitor
+actor "Художник" as Artist
+actor "Арт-терапевт" as ArtTherapist
+actor "Музыкальный\nтерапевт" as MusicTherapist
+actor "Массажист" as MassageTherapist
+actor "ИИ-Модуль" as AI
+
+rectangle "Виртуальная галерея и арт-терапия" {
+  usecase "Просмотр экспозиции" as UC1
+  usecase "Загрузка работ" as UC2
+  usecase "Проведение арт-сессии" as UC3
+  usecase "Рекомендация по\nнастроению" as UC4
+  usecase "Оставление отклика" as UC5
+  usecase "Аренда музыкального\nинструмента" as UC6
+  usecase "Бронирование\nмассажа" as UC7
+  usecase "Бронирование\nарт-сессии" as UC8
+  usecase "Просмотр расписания" as UC9
+  usecase "Управление\nинструментами" as UC10
+  usecase "Проведение\nмузыкальной терапии" as UC11
+  usecase "Проведение\nмассажа" as UC12
+}
+
+Visitor --> UC1
+Visitor --> UC5
+Visitor --> UC4
+Visitor --> UC6
+Visitor --> UC7
+Visitor --> UC8
+Visitor --> UC9
+
+Artist --> UC2
+Artist --> UC5
+
+ArtTherapist --> UC3
+ArtTherapist --> UC1
+ArtTherapist --> UC9
+
+MusicTherapist --> UC10
+MusicTherapist --> UC11
+MusicTherapist --> UC9
+
+MassageTherapist --> UC12
+MassageTherapist --> UC9
+
+AI --> UC4
+
+UC1 ..> UC4 : <<include>>
+UC6 ..> UC9 : <<include>>
+UC7 ..> UC9 : <<include>>
+UC8 ..> UC9 : <<include>>
+@enduml
